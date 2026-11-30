@@ -679,7 +679,7 @@ pub fn analyze_window(
     let largest_actor_logical = actor_logical.values().copied().max().unwrap_or(0);
     assessment.push(
         FloodMetricKind::LargestActorShare,
-        (logical_messages > 0).then(|| largest_actor_logical as f64 / logical_messages as f64),
+        (logical_messages > 0).then_some(largest_actor_logical as f64 / logical_messages as f64),
     );
     assessment.push(
         FloodMetricKind::ConsecutiveActorRun,
@@ -764,15 +764,15 @@ pub fn analyze_window(
     );
     assessment.push(
         FloodMetricKind::ContentNovelty,
-        (token_occurrences > 0).then(|| fresh_tokens as f64 / token_occurrences as f64),
+        (token_occurrences > 0).then_some(fresh_tokens as f64 / token_occurrences as f64),
     );
     assessment.push(
         FloodMetricKind::ReplyTargetDiversity,
-        (reply_count > 0).then(|| unique_reply_targets.len() as f64 / reply_count as f64),
+        (reply_count > 0).then_some(unique_reply_targets.len() as f64 / reply_count as f64),
     );
     assessment.push(
         FloodMetricKind::MessagesPerToken,
-        (token_occurrences > 0).then(|| logical_messages as f64 / token_occurrences as f64),
+        (token_occurrences > 0).then_some(logical_messages as f64 / token_occurrences as f64),
     );
     assessment.push(
         FloodMetricKind::MaximumCrossActorJaccard,

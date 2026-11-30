@@ -1947,7 +1947,7 @@ mod tests {
         );
         assert_eq!(analysis.score, 70);
         assert_eq!(analysis.level, "high");
-        assert!(analysis.labels.contains(&leaf.label.to_string()));
+        assert!(analysis.labels.iter().any(|label| label == leaf.label));
 
         let paid_task = NewUserFeatures {
             message_count: 1,
@@ -2004,7 +2004,8 @@ mod tests {
         assert!(
             delayed_analysis
                 .labels
-                .contains(&"tree_fresh_money_work_contact_funnel".to_string())
+                .iter()
+                .any(|label| label == "tree_fresh_money_work_contact_funnel")
         );
 
         let delayed_phone_work_offer = NewUserFeatures {
